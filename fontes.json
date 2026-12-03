@@ -1,0 +1,191 @@
+{
+  "_leia_me": "Lista de fontes. 'categoria' fixa a categoria de todas as notícias da fonte; 'auto' classifica pelo título e resumo. Para incluir outra fonte, copie um bloco e troque o endereço do RSS.",
+  "categorias": [
+    "Brasil",
+    "Política",
+    "Economia",
+    "Internacional",
+    "Saúde",
+    "Ciência e Tecnologia",
+    "Esportes",
+    "Cultura e Entretenimento"
+  ],
+  "fontes": [
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/geral/feed.xml",
+      "categoria": "Brasil"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/direitos-humanos/feed.xml",
+      "categoria": "Brasil"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/educacao/feed.xml",
+      "categoria": "Brasil"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/meio-ambiente/feed.xml",
+      "categoria": "Brasil"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/justica/feed.xml",
+      "categoria": "Política"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml",
+      "categoria": "Política"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+      "categoria": "Economia"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml",
+      "categoria": "Internacional"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/saude/feed.xml",
+      "categoria": "Saúde"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/esportes/feed.xml",
+      "categoria": "Esportes"
+    },
+    {
+      "nome": "Agência Brasil",
+      "url": "https://agenciabrasil.ebc.com.br/rss/cultura/feed.xml",
+      "categoria": "Cultura e Entretenimento"
+    },
+    {
+      "nome": "BBC News Brasil",
+      "url": "https://feeds.bbci.co.uk/portuguese/rss.xml",
+      "categoria": "auto"
+    }
+  ],
+  "palavras_chave": {
+    "Ciência e Tecnologia": [
+      "tecnologia",
+      "inteligência artificial",
+      " ia ",
+      "(ia)",
+      "openai",
+      "google",
+      "hacker",
+      "ciber",
+      "cientista",
+      "ciência",
+      "pesquisa",
+      "espécie",
+      "fóssil",
+      "digital",
+      "internet",
+      "smartphone",
+      "celular",
+      "criptografia",
+      "satélite",
+      "nasa",
+      "vírus sintético",
+      "algoritmo"
+    ],
+    "Saúde": [
+      "saúde",
+      "doença",
+      "médic",
+      "hospital",
+      "vacina",
+      "câncer",
+      "tratamento",
+      "sus ",
+      "coluna",
+      "tdah",
+      "autismo",
+      "dengue",
+      "epidemia"
+    ],
+    "Esportes": [
+      "futebol",
+      "brasileirão",
+      "copa",
+      "campeonato",
+      "jogador",
+      "seleção",
+      "olímpi",
+      "atleta",
+      "gol "
+    ],
+    "Política": [
+      "lula",
+      "bolsonaro",
+      "stf",
+      "senado",
+      "câmara",
+      "congresso",
+      "ministro",
+      "governo",
+      "eleição",
+      "deputad",
+      "partido",
+      "supremo"
+    ],
+    "Economia": [
+      "economia",
+      "pib",
+      "inflação",
+      "juros",
+      "fiscal",
+      "mercado",
+      "invest",
+      "dólar",
+      "bolsa",
+      "banco",
+      "empresa",
+      "imposto",
+      "fazenda",
+      "bilhões",
+      "milhões de reais"
+    ],
+    "Cultura e Entretenimento": [
+      "cantor",
+      "atriz",
+      "ator",
+      "filme",
+      "série",
+      "música",
+      "spotify",
+      "show",
+      "novela",
+      "livro",
+      "artista",
+      "cinema"
+    ],
+    "Internacional": [
+      "europa",
+      "eua",
+      "estados unidos",
+      "trump",
+      "china",
+      "rússia",
+      "ucrânia",
+      "israel",
+      "gaza",
+      "papa",
+      "el salvador",
+      "argentina",
+      "onu",
+      "nobel"
+    ]
+  },
+  "ignorar_titulos": [
+    "CLIQUE PARA SE INSCREVER"
+  ]
+}
