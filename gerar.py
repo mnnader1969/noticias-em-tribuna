@@ -23,6 +23,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 DADOS = RAIZ / "dados"
+REPORTAGENS = RAIZ / "reportagens"
 SITE = RAIZ / "site"
 BRT = timezone(timedelta(hours=-3))  # Brasília, sem horário de verão desde 2019
 DIAS_PARA_TRAS = 3  # notícias mais antigas que isso não entram (evita reescrever dias antigos)
@@ -214,6 +215,31 @@ article .ler{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;colo
 .arquivo ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px}
 .arquivo li a{display:flex;justify-content:space-between;padding:10px 12px;background:var(--cartao);border:1px solid var(--linha);border-radius:8px;text-decoration:none}
 .arquivo li small{color:var(--suave)}
+.destaques{margin:18px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.rep{background:#111;color:#fff;border-radius:10px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--vermelho)}
+.rep small{font:800 11px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--amarelo)}
+.rep strong{font:700 19px/1.25 Georgia,"Times New Roman",serif}
+.rep span{font-size:14px;color:#cfcfcf}
+.rep:hover strong{text-decoration:underline}
+.lista-rep .rep{background:var(--cartao);color:var(--tinta);border:1px solid var(--linha);border-left:6px solid var(--vermelho)}
+.lista-rep .rep small{color:var(--vermelho)}
+.lista-rep .rep span{color:var(--suave)}
+.materia{max-width:720px;margin:auto}
+.materia .editoria{font:800 12px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--vermelho)}
+.materia h1{font:800 34px/1.15 Georgia,"Times New Roman",serif;margin:10px 0}
+.materia .fina{font-size:19px;line-height:1.45;color:var(--suave);margin:0 0 14px}
+.materia .assina{font-size:13px;color:var(--suave);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:8px 0;margin-bottom:22px}
+.materia .texto{font:18px/1.7 Georgia,"Times New Roman",serif}
+.materia .texto p,.materia .texto ul{margin:0 0 16px}
+.materia .texto li{margin:4px 0}
+.materia .texto h2{font:800 21px/1.3 system-ui,sans-serif;margin:30px 0 8px}
+.materia .texto blockquote{margin:20px 0;padding:4px 0 4px 18px;border-left:4px solid var(--amarelo);font-style:italic}
+.materia .texto a{color:var(--vermelho)}
+.materia .fontes{margin-top:34px;padding:14px 16px;background:var(--cartao);border:1px solid var(--linha);border-radius:10px;font-size:14px}
+.materia .fontes h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
+.materia .fontes li{margin:4px 0}
+.voltar{display:inline-block;margin-top:24px;font-size:14px;font-weight:700;color:var(--vermelho);text-decoration:none}
+@media (max-width:560px){.materia h1{font-size:26px}.materia .fina{font-size:17px}.materia .texto{font-size:17px}}
 footer{border-top:1px solid var(--linha);color:var(--suave);font-size:13px}
 footer .in{max-width:1100px;margin:auto;padding:16px}
 @media (max-width:560px){article img{aspect-ratio:2/1}.dia h1{font-size:22px}.topo nav a{margin-left:10px}}
@@ -242,7 +268,7 @@ def pagina(titulo, corpo, prefixo, descricao):
 <body>
 <header class="topo"><div class="in">
 <a class="marca" href="{prefixo}index.html" style="color:#fff">Notícias em<b>Tribuna</b></a>
-<nav><a href="{prefixo}index.html">Hoje</a><a href="{prefixo}arquivo.html">Dias anteriores</a><a href="https://www.noticiasemtribuna.com.br/" target="_top">Site</a></nav>
+<nav><a href="{prefixo}index.html">Hoje</a><a href="{prefixo}reportagens/index.html">Reportagens</a><a href="{prefixo}arquivo.html">Dias anteriores</a><a href="https://www.noticiasemtribuna.com.br/" target="_top">Site</a></nav>
 </div></header>
 <main>{corpo}</main>
 <footer><div class="in">Resumos e títulos reproduzidos das fontes indicadas em cada notícia, com link para o texto original.
@@ -265,7 +291,7 @@ def cartao(n):
 </div></article>"""
 
 
-def pagina_dia(dia, noticias, anterior, seguinte, cfg, prefixo, e_hoje):
+def pagina_dia(dia, noticias, anterior, seguinte, cfg, prefixo, e_hoje, destaques=()):
     por_cat = {c: [] for c in cfg["categorias"]}
     for n in noticias:
         por_cat.setdefault(n["categoria"], []).append(n)
@@ -282,6 +308,7 @@ def pagina_dia(dia, noticias, anterior, seguinte, cfg, prefixo, e_hoje):
     rotulo = "Notícias de hoje" if e_hoje else "Notícias do dia"
     corpo = f"""<div class="dia"><div><h1>{rotulo}</h1><p>{data_extenso(dia).capitalize()} · {len(noticias)} notícias</p></div>
 <div class="nav-dias">{ant}<a href="{prefixo}arquivo.html">Todos os dias</a>{seg}</div></div>
+{('<div class="destaques">' + ''.join(chamada(r, prefixo) for r in destaques) + '</div>') if destaques else ''}
 <div class="filtros">{''.join(filtros)}</div>
 {''.join(secoes) or '<p class="vazio">Nenhuma notícia registrada neste dia.</p>'}"""
     return pagina(f"{rotulo} – {data_curta(dia)} | Notícias em Tribuna", corpo, prefixo,
@@ -303,8 +330,120 @@ def pagina_arquivo(dias):
     return pagina("Dias anteriores | Notícias em Tribuna", corpo, "", "Histórico diário de notícias do Notícias em Tribuna.")
 
 
+# ---------------------------------------------------------------- reportagens
+
+def ler_reportagem(arq):
+    """Lê reportagens/AAAA-MM-DD-assunto.md: cabeçalho 'campo: valor', linha '---' e o texto."""
+    bruto = arq.read_text(encoding="utf-8")
+    cab, _, corpo = bruto.partition("\n---\n")
+    r = {"slug": arq.stem, "fontes": [], "corpo": corpo.strip()}
+    em_fontes = False
+    for linha in cab.splitlines():
+        if not linha.strip() or linha.lstrip().startswith("#"):
+            continue
+        if em_fontes and linha.lstrip().startswith("- "):
+            nome, _, url = linha.strip()[2:].partition("|")
+            r["fontes"].append((nome.strip(), url.strip()))
+            continue
+        campo, _, valor = linha.partition(":")
+        campo = campo.strip().lower()
+        em_fontes = campo == "fontes"
+        if not em_fontes:
+            r[campo] = valor.strip()
+    return r
+
+
+def inline(t):
+    t = esc(t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    return t
+
+
+def markdown(texto):
+    blocos = []
+    for bloco in re.split(r"\n\s*\n", texto.strip()):
+        linhas = [l.strip() for l in bloco.splitlines() if l.strip()]
+        if not linhas:
+            continue
+        if linhas[0].startswith("## "):
+            blocos.append(f"<h2>{inline(linhas[0][3:])}</h2>")
+            linhas = linhas[1:]
+            if not linhas:
+                continue
+        if all(l.startswith(">") for l in linhas):
+            blocos.append("<blockquote><p>" + inline(" ".join(l.lstrip("> ") for l in linhas)) + "</p></blockquote>")
+        elif all(l.startswith("- ") for l in linhas):
+            blocos.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in linhas) + "</ul>")
+        else:
+            blocos.append(f"<p>{inline(' '.join(linhas))}</p>")
+    return "\n".join(blocos)
+
+
+def reportagens_publicadas():
+    """Só entram as aprovadas cuja data de publicação já chegou (horário de Brasília)."""
+    if not REPORTAGENS.exists():
+        return []
+    hoje = datetime.now(BRT).date().isoformat()
+    lista = []
+    for arq in REPORTAGENS.glob("*.md"):
+        r = ler_reportagem(arq)
+        if r.get("status", "").lower() == "aprovada" and r.get("publicar_em", "9999") <= hoje:
+            lista.append(r)
+    lista.sort(key=lambda r: (r["publicar_em"], r["slug"]), reverse=True)
+    return lista
+
+
+def chamada(r, prefixo):
+    return (f'<a class="rep" href="{prefixo}reportagens/{esc(r["slug"])}.html">'
+            f'<small>Reportagem · {esc(r.get("editoria", ""))} · {data_curta(r["publicar_em"])}</small>'
+            f'<strong>{esc(r.get("titulo", ""))}</strong><span>{esc(r.get("linha_fina", ""))}</span></a>')
+
+
+def pagina_reportagem(r):
+    fontes = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a></li>' if u else f"<li>{esc(n)}</li>"
+                     for n, u in r["fontes"])
+    corpo = f"""<div class="materia">
+<div class="editoria">{esc(r.get('editoria', ''))}</div>
+<h1>{esc(r.get('titulo', ''))}</h1>
+<p class="fina">{esc(r.get('linha_fina', ''))}</p>
+<div class="assina">{esc(r.get('autor', 'Redação Notícias em Tribuna'))} · {data_extenso(r['publicar_em']).capitalize()}</div>
+<div class="texto">{markdown(r['corpo'])}</div>
+{f'<div class="fontes"><h2>Fontes</h2><ul>{fontes}</ul></div>' if fontes else ''}
+<a class="voltar" href="index.html">← Todas as reportagens</a>
+</div>"""
+    return pagina(f"{r.get('titulo', '')} | Notícias em Tribuna", corpo, "../", r.get("linha_fina", ""))
+
+
+def pagina_lista_reportagens(lista):
+    itens = "".join(chamada(r, "../").replace('href="../reportagens/', 'href="') for r in lista)
+    corpo = ('<div class="dia"><div><h1>Reportagens</h1><p>Toda segunda-feira, tecnologia e inteligência artificial; '
+             'toda quarta-feira, um julgamento do STF ou do STJ.</p></div></div>'
+             + (f'<div class="destaques lista-rep">{itens}</div>' if itens else '<p class="vazio">Em breve, as primeiras reportagens.</p>'))
+    return pagina("Reportagens | Notícias em Tribuna", corpo, "../",
+                  "Reportagens semanais do Notícias em Tribuna sobre tecnologia e julgamentos do STF e do STJ.")
+
+
+def gerar_reportagens():
+    pasta = SITE / "reportagens"
+    pasta.mkdir(parents=True, exist_ok=True)
+    lista = reportagens_publicadas()
+    for r in lista:
+        (pasta / f"{r['slug']}.html").write_text(pagina_reportagem(r), encoding="utf-8")
+    (pasta / "index.html").write_text(pagina_lista_reportagens(lista), encoding="utf-8")
+    return lista
+
+
 def gerar_site(cfg):
     (SITE / "dia").mkdir(parents=True, exist_ok=True)
+    reps = gerar_reportagens()
+    # na capa: a reportagem mais recente de cada editoria
+    destaques, vistas = [], set()
+    for r in reps:
+        if r.get("editoria") not in vistas:
+            vistas.add(r.get("editoria"))
+            destaques.append(r)
     arquivos = sorted(DADOS.glob("*.json"))
     dias = [a.stem for a in arquivos]
     hoje = datetime.now(BRT).date().isoformat()
@@ -316,7 +455,7 @@ def gerar_site(cfg):
             pagina_dia(arq.stem, noticias, anterior, seguinte, cfg, "../", arq.stem == hoje), encoding="utf-8")
         if i == len(arquivos) - 1:
             (SITE / "index.html").write_text(
-                pagina_dia(arq.stem, noticias, anterior, None, cfg, "", arq.stem == hoje), encoding="utf-8")
+                pagina_dia(arq.stem, noticias, anterior, None, cfg, "", arq.stem == hoje, destaques[:2]), encoding="utf-8")
     contagem = [(a.stem, len(json.loads(a.read_text(encoding="utf-8")))) for a in reversed(arquivos)]
     (SITE / "arquivo.html").write_text(pagina_arquivo(contagem), encoding="utf-8")
     return len(dias)
