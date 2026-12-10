@@ -2,7 +2,10 @@ name: Atualizar notícias
 
 on:
   schedule:
-    - cron: "0 */2 * * *"   # a cada 2 horas (horário UTC)
+    # O GitHub atrasa ou pula horários "redondos" (minuto 0) quando há muita fila.
+    # Por isso há vários horários em minutos quebrados: se um for pulado, o próximo cobre.
+    - cron: "17 * * * *"    # toda hora, no minuto 17 (UTC)
+    - cron: "47 */2 * * *"  # reforço a cada 2 horas, no minuto 47
   workflow_dispatch: {}       # botão "Run workflow" para atualizar na hora
 
 permissions:

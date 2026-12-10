@@ -1,0 +1,39 @@
+name: Relógio (dispara a atualização de hora em hora)
+
+# Por que existe: o agendamento do GitHub ("schedule") é pouco confiável em
+# repositórios pequenos e chegou a rodar só 2 ou 3 vezes por dia. Este
+# "relógio" fica ligado por quase 6 horas, dispara a atualização de notícias
+# a cada hora e, ao terminar, liga a si mesmo de novo. Os horários abaixo são
+# só uma rede de segurança para religar o relógio se a corrente se romper.
+# Em repositório público os minutos do GitHub Actions são gratuitos.
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: relogio
+  cancel-in-progress: false   # só um relógio por vez; no máximo um na fila
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Disparar a atualização a cada hora (5 vezes)
+        run: |
+          for i in 1 2 3 4 5; do
+            gh workflow run atualizar.yml --ref main || echo "falha ao disparar, tento na próxima hora"
+            sleep 3600
+          done
+      - name: Religar o relógio
+        if: always()
+        run: gh workflow run relogio.yml --ref main
