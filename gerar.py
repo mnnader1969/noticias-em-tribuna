@@ -387,9 +387,16 @@ def reportagens_publicadas():
         return []
     hoje = datetime.now(BRT).date().isoformat()
     lista = []
-    for arq in REPORTAGENS.glob("*.md"):
-        r = ler_reportagem(arq)
-        if r.get("status", "").lower() == "aprovada" and r.get("publicar_em", "9999") <= hoje:
+    for arq in sorted(REPORTAGENS.glob("*.md")):
+        if not re.match(r"\d{4}-\d{2}-\d{2}-", arq.name):
+            continue  # só arquivos AAAA-MM-DD-assunto.md (ignora o COMO-FUNCIONA.md)
+        try:
+            r = ler_reportagem(arq)
+            datetime.fromisoformat(r.get("publicar_em", ""))
+        except ValueError:
+            print("AVISO reportagem com data inválida:", arq.name)
+            continue
+        if r.get("status", "").lower() == "aprovada" and r["publicar_em"] <= hoje:
             lista.append(r)
     lista.sort(key=lambda r: (r["publicar_em"], r["slug"]), reverse=True)
     return lista
