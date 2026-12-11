@@ -47,6 +47,31 @@ article .ler{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;colo
 .arquivo ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px}
 .arquivo li a{display:flex;justify-content:space-between;padding:10px 12px;background:var(--cartao);border:1px solid var(--linha);border-radius:8px;text-decoration:none}
 .arquivo li small{color:var(--suave)}
+.destaques{margin:18px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.rep{background:#111;color:#fff;border-radius:10px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--vermelho)}
+.rep small{font:800 11px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--amarelo)}
+.rep strong{font:700 19px/1.25 Georgia,"Times New Roman",serif}
+.rep span{font-size:14px;color:#cfcfcf}
+.rep:hover strong{text-decoration:underline}
+.lista-rep .rep{background:var(--cartao);color:var(--tinta);border:1px solid var(--linha);border-left:6px solid var(--vermelho)}
+.lista-rep .rep small{color:var(--vermelho)}
+.lista-rep .rep span{color:var(--suave)}
+.materia{max-width:720px;margin:auto}
+.materia .editoria{font:800 12px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--vermelho)}
+.materia h1{font:800 34px/1.15 Georgia,"Times New Roman",serif;margin:10px 0}
+.materia .fina{font-size:19px;line-height:1.45;color:var(--suave);margin:0 0 14px}
+.materia .assina{font-size:13px;color:var(--suave);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:8px 0;margin-bottom:22px}
+.materia .texto{font:18px/1.7 Georgia,"Times New Roman",serif}
+.materia .texto p,.materia .texto ul{margin:0 0 16px}
+.materia .texto li{margin:4px 0}
+.materia .texto h2{font:800 21px/1.3 system-ui,sans-serif;margin:30px 0 8px}
+.materia .texto blockquote{margin:20px 0;padding:4px 0 4px 18px;border-left:4px solid var(--amarelo);font-style:italic}
+.materia .texto a{color:var(--vermelho)}
+.materia .fontes{margin-top:34px;padding:14px 16px;background:var(--cartao);border:1px solid var(--linha);border-radius:10px;font-size:14px}
+.materia .fontes h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
+.materia .fontes li{margin:4px 0}
+.voltar{display:inline-block;margin-top:24px;font-size:14px;font-weight:700;color:var(--vermelho);text-decoration:none}
+@media (max-width:560px){.materia h1{font-size:26px}.materia .fina{font-size:17px}.materia .texto{font-size:17px}}
 footer{border-top:1px solid var(--linha);color:var(--suave);font-size:13px}
 footer .in{max-width:1100px;margin:auto;padding:16px}
 @media (max-width:560px){article img{aspect-ratio:2/1}.dia h1{font-size:22px}.topo nav a{margin-left:10px}}
@@ -55,10 +80,11 @@ footer .in{max-width:1100px;margin:auto;padding:16px}
 <body>
 <header class="topo"><div class="in">
 <a class="marca" href="../index.html" style="color:#fff">Notícias em<b>Tribuna</b></a>
-<nav><a href="../index.html">Hoje</a><a href="../arquivo.html">Dias anteriores</a><a href="https://www.noticiasemtribuna.com.br/" target="_top">Site</a></nav>
+<nav><a href="../index.html">Hoje</a><a href="../reportagens/index.html">Reportagens</a><a href="../arquivo.html">Dias anteriores</a><a href="https://www.noticiasemtribuna.com.br/" target="_top">Site</a></nav>
 </div></header>
 <main><div class="dia"><div><h1>Notícias do dia</h1><p>Sábado, 5 de dezembro de 2026 · 36 notícias</p></div>
 <div class="nav-dias"><a href="../dia/2026-12-04.html">← 04/12/2026</a><a href="../arquivo.html">Todos os dias</a><a href="../dia/2026-12-06.html">06/12/2026 →</a></div></div>
+
 <div class="filtros"><button data-cat="todas" aria-pressed="true">Todas<small>36</small></button><button data-cat="Brasil" aria-pressed="false">Brasil<small>15</small></button><button data-cat="Política" aria-pressed="false">Política<small>6</small></button><button data-cat="Economia" aria-pressed="false">Economia<small>3</small></button><button data-cat="Internacional" aria-pressed="false">Internacional<small>1</small></button><button data-cat="Saúde" aria-pressed="false">Saúde<small>2</small></button><button data-cat="Ciência e Tecnologia" aria-pressed="false">Ciência e Tecnologia<small>3</small></button><button data-cat="Esportes" aria-pressed="false">Esportes<small>3</small></button><button data-cat="Cultura e Entretenimento" aria-pressed="false">Cultura e Entretenimento<small>3</small></button></div>
 <section class="cat" data-cat="Brasil"><h2>Brasil</h2><div class="grade"><article><img src="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7262/live/f006c3f0-6a4c-11f1-9742-4f68b41a569d.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="c">
 <div class="meta"><b>BBC News Brasil</b> · 21:31</div>
