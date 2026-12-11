@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse, o agente de IA da Meta que faz tarefas sozinho, chega ao Brasil | Notícias em Tribuna</title>
+<meta name="description" content="Gratuito para maiores de 18 anos, o assistente pesquisa preços, reserva carros e compra ingressos em nome do usuário, mas pede autorização antes de gastar dinheiro">
+<style>
+:root{color-scheme:light;--tinta:#141414;--suave:#5b5b5b;--linha:#e4e1da;--papel:#faf8f3;--cartao:#fff;--vermelho:#d71920;--amarelo:#f5c400}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.topo{background:#111;color:#fff;border-bottom:4px solid var(--vermelho)}
+.topo .in{max-width:1100px;margin:auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.marca{font:900 22px/1 "Arial Black",Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-decoration:none}
+.marca b{background:var(--vermelho);padding:2px 8px;margin-left:4px;transform:skew(-8deg);display:inline-block}
+.topo nav a{color:#ddd;text-decoration:none;margin-left:14px;font-size:14px}
+.topo nav a:hover{color:var(--amarelo)}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px}
+.dia{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--tinta);padding-bottom:10px}
+.dia h1{margin:0;font:800 28px/1.15 Georgia,"Times New Roman",serif}
+.dia p{margin:4px 0 0;color:var(--suave);font-size:14px}
+.nav-dias{display:flex;gap:8px;font-size:14px}
+.nav-dias a,.nav-dias span{padding:6px 10px;border:1px solid var(--linha);border-radius:6px;text-decoration:none;background:var(--cartao)}
+.nav-dias span{opacity:.4}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.filtros button{font:600 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.filtros small{opacity:.7;margin-left:4px}
+section.cat{margin-top:26px}
+section.cat h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+section.cat h2::before{content:"";width:14px;height:14px;background:var(--amarelo);display:inline-block;transform:skew(-12deg)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px}
+article{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+article img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--linha)}
+article .c{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+article .meta{font-size:12px;color:var(--suave)}
+article .meta b{color:var(--vermelho);font-weight:700}
+article h3{margin:0;font:700 17px/1.3 Georgia,"Times New Roman",serif}
+article h3 a{text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+article p{margin:0;font-size:14px;color:var(--suave)}
+article .ler{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:var(--vermelho);text-decoration:none}
+.vazio{padding:40px 0;color:var(--suave)}
+.arquivo h2{font:800 20px/1.2 Georgia,serif;margin:28px 0 10px;text-transform:capitalize}
+.arquivo ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px}
+.arquivo li a{display:flex;justify-content:space-between;padding:10px 12px;background:var(--cartao);border:1px solid var(--linha);border-radius:8px;text-decoration:none}
+.arquivo li small{color:var(--suave)}
+.destaques{margin:18px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.rep{background:#111;color:#fff;border-radius:10px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--vermelho)}
+.rep small{font:800 11px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--amarelo)}
+.rep strong{font:700 19px/1.25 Georgia,"Times New Roman",serif}
+.rep span{font-size:14px;color:#cfcfcf}
+.rep:hover strong{text-decoration:underline}
+.lista-rep .rep{background:var(--cartao);color:var(--tinta);border:1px solid var(--linha);border-left:6px solid var(--vermelho)}
+.lista-rep .rep small{color:var(--vermelho)}
+.lista-rep .rep span{color:var(--suave)}
+.materia{max-width:720px;margin:auto}
+.materia .editoria{font:800 12px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--vermelho)}
+.materia h1{font:800 34px/1.15 Georgia,"Times New Roman",serif;margin:10px 0}
+.materia .fina{font-size:19px;line-height:1.45;color:var(--suave);margin:0 0 14px}
+.materia .assina{font-size:13px;color:var(--suave);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:8px 0;margin-bottom:22px}
+.materia .texto{font:18px/1.7 Georgia,"Times New Roman",serif}
+.materia .texto p,.materia .texto ul{margin:0 0 16px}
+.materia .texto li{margin:4px 0}
+.materia .texto h2{font:800 21px/1.3 system-ui,sans-serif;margin:30px 0 8px}
+.materia .texto blockquote{margin:20px 0;padding:4px 0 4px 18px;border-left:4px solid var(--amarelo);font-style:italic}
+.materia .texto a{color:var(--vermelho)}
+.materia .fontes{margin-top:34px;padding:14px 16px;background:var(--cartao);border:1px solid var(--linha);border-radius:10px;font-size:14px}
+.materia .fontes h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
+.materia .fontes li{margin:4px 0}
+.voltar{display:inline-block;margin-top:24px;font-size:14px;font-weight:700;color:var(--vermelho);text-decoration:none}
+@media (max-width:560px){.materia h1{font-size:26px}.materia .fina{font-size:17px}.materia .texto{font-size:17px}}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:13px}
+footer .in{max-width:1100px;margin:auto;padding:16px}
+@media (max-width:560px){article img{aspect-ratio:2/1}.dia h1{font-size:22px}.topo nav a{margin-left:10px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+<a class="marca" href="../index.html" style="color:#fff">Notícias em<b>Tribuna</b></a>
+<nav><a href="../index.html">Hoje</a><a href="../reportagens/index.html">Reportagens</a><a href="../arquivo.html">Dias anteriores</a><a href="https://www.noticiasemtribuna.com.br/" target="_top">Site</a></nav>
+</div></header>
+<main><div class="materia">
+<div class="editoria">Tecnologia</div>
+<h1>Muse, o agente de IA da Meta que faz tarefas sozinho, chega ao Brasil</h1>
+<p class="fina">Gratuito para maiores de 18 anos, o assistente pesquisa preços, reserva carros e compra ingressos em nome do usuário, mas pede autorização antes de gastar dinheiro</p>
+<div class="assina">Redação Notícias em Tribuna · Sexta-feira, 11 de dezembro de 2026</div>
+<div class="texto"><p>A Meta, dona do WhatsApp, do Instagram e do Facebook, lançou no Brasil, no dia 3 de dezembro, o Muse, um agente pessoal de inteligência artificial. A diferença em relação aos assistentes que só respondem perguntas é que o Muse executa tarefas: abre sites, compara preços, preenche formulários, acompanha pedidos e avisa o usuário quando algo muda, mesmo depois que o aplicativo é fechado.</p>
+<p>O Brasil é um dos primeiros países a receber a ferramenta, apresentada em setembro nos Estados Unidos. O serviço funciona em português, no aplicativo para Android e iOS, no site muse.ai e por conversa no WhatsApp. A empresa diz que o Muse também chegará aos seus óculos com inteligência artificial nos próximos meses.</p>
+<blockquote><p>&quot;O Muse é o agente de IA pessoal da Meta, feito para tirar coisas da sua lista de tarefas&quot;, afirmou Conrado Leister, vice-presidente da Meta no Brasil.</p></blockquote>
+<h2>O que ele faz</h2>
+<p>Na prática, o usuário descreve o que precisa e o agente trabalha sozinho. Entre os exemplos dados pela Meta estão comparar o preço de uma geladeira entre lojas, montar a lista de compras de um jantar, consultar voos e alugar um carro para uma viagem de fim de semana, comprar ingressos de cinema e agendar ou cancelar aulas de academia.</p>
+<p>Para isso, o Muse chega conectado a mais de 20 empresas que atuam no país, entre elas Magalu, Shopee, Renner, Riachuelo, Boticário, Natura, Carrefour, Rappi, Decolar, CVC, Localiza, Movida, Raia e Drogasil, Wellhub e Cinépolis. Segundo a Meta, as funções de cada conector serão liberadas aos poucos, e novas marcas devem entrar com o tempo.</p>
+<p>Cada pessoa pode dar ao seu agente um nome, uma aparência e uma personalidade. Também chegou ao país o recurso Espaços, que cria pequenas ferramentas sob medida a partir de uma descrição, como um organizador de presentes de Natal.</p>
+<h2>Quanto custa e quem pode usar</h2>
+<p>O uso é gratuito para maiores de 18 anos. A Meta informa que a versão gratuita atende à maior parte das necessidades do dia a dia e que existem planos pagos, mas não divulgou os preços nem os limites de uso de cada modalidade.</p>
+<h2>Privacidade e controle</h2>
+<p>Compras e envio de e-mails só acontecem com a aprovação do usuário, segundo a empresa. A Meta diz que cada agente roda em um computador virtual dedicado na nuvem, que guarda as credenciais dos serviços conectados, e que o Muse não vê senhas nem dados de pagamento. A conexão com serviços como Gmail e Google Agenda é opcional, e cada marca pode ser desconectada a qualquer momento.</p>
+<p>De acordo com a Exame, as conversas guardadas pelo agente não são usadas pelos sistemas de publicidade da Meta, mas registros das interações podem servir para treinar os modelos da empresa, depois de retirados os dados pessoais. Essa opção pode ser desligada nas configurações.</p>
+<h2>Primeiros testes</h2>
+<p>Em teste publicado no dia do lançamento, o Canaltech relatou que o agente pesquisou preços e criou alertas de promoção, mas teve dificuldade para calcular fretes, teve o acesso a uma grande loja on-line bloqueado e sugeriu um show que já havia sido adiado. O site também lembrou que o lançamento nos Estados Unidos foi acompanhado de questionamentos sobre privacidade, que a Meta classificou como incidentes isolados.</p>
+<p>A chegada do Muse coloca a Meta na disputa direta com os agentes de outras empresas de tecnologia, numa corrida para transformar a inteligência artificial de uma ferramenta de conversa em um assistente que age em nome das pessoas. Para o consumidor, a recomendação é a de sempre: conferir o que o agente fez antes de aprovar qualquer pagamento.</p></div>
+<div class="fontes"><h2>Fontes</h2><ul><li><a href="https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/" target="_blank" rel="noopener">Meta: &quot;Muse, o agente pessoal de IA da Meta, chega ao Brasil&quot; (03/12/2026)</a></li><li><a href="https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/" target="_blank" rel="noopener">Meta: &quot;Muse chega ao Brasil conectado às marcas que fazem parte do dia a dia dos brasileiros&quot; (03/12/2026)</a></li><li><a href="https://canaltech.com.br/inteligencia-artificial/muse-chega-ao-brasil-testamos-o-agente-pessoal-de-ia-da-meta/" target="_blank" rel="noopener">Canaltech: &quot;Muse chega ao Brasil: testamos o agente pessoal de IA da Meta&quot; (03/12/2026)</a></li><li><a href="https://exame.com/inteligencia-artificial/agente-pessoal-de-ia-da-meta-muse-chega-ao-brasil/" target="_blank" rel="noopener">Exame: &quot;Muse, IA da Meta que faz compras pelo WhatsApp, chega ao Brasil&quot; (03/12/2026)</a></li></ul></div>
+<a class="voltar" href="index.html">← Todas as reportagens</a>
+</div></main>
+<footer><div class="in">Resumos e títulos reproduzidos das fontes indicadas em cada notícia, com link para o texto original.
+Conteúdo da Agência Brasil sob licença Creative Commons Atribuição 4.0. Atualizado automaticamente várias vezes ao dia.</div></footer>
+<script>
+const botoes=[...document.querySelectorAll('.filtros button')];
+botoes.forEach(b=>b.addEventListener('click',()=>{
+  botoes.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const c=b.dataset.cat;
+  document.querySelectorAll('section.cat').forEach(s=>{s.hidden=c!=='todas'&&s.dataset.cat!==c});
+}));
+</script>
+</body>
+</html>
