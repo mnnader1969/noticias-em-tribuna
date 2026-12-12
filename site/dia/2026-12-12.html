@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notícias de hoje – 12/12/2026 | Notícias em Tribuna</title>
+<meta name="description" content="Resumo das principais notícias de sábado, 12 de dezembro de 2026, por categoria.">
+<style>
+:root{color-scheme:light;--tinta:#141414;--suave:#5b5b5b;--linha:#e4e1da;--papel:#faf8f3;--cartao:#fff;--vermelho:#d71920;--amarelo:#f5c400}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.topo{background:#111;color:#fff;border-bottom:4px solid var(--vermelho)}
+.topo .in{max-width:1100px;margin:auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.marca{font:900 22px/1 "Arial Black",Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-decoration:none}
+.marca b{background:var(--vermelho);padding:2px 8px;margin-left:4px;transform:skew(-8deg);display:inline-block}
+.topo nav a{color:#ddd;text-decoration:none;margin-left:14px;font-size:14px}
+.topo nav a:hover{color:var(--amarelo)}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px}
+.dia{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--tinta);padding-bottom:10px}
+.dia h1{margin:0;font:800 28px/1.15 Georgia,"Times New Roman",serif}
+.dia p{margin:4px 0 0;color:var(--suave);font-size:14px}
+.nav-dias{display:flex;gap:8px;font-size:14px}
+.nav-dias a,.nav-dias span{padding:6px 10px;border:1px solid var(--linha);border-radius:6px;text-decoration:none;background:var(--cartao)}
+.nav-dias span{opacity:.4}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.filtros button{font:600 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.filtros small{opacity:.7;margin-left:4px}
+section.cat{margin-top:26px}
+section.cat h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+section.cat h2::before{content:"";width:14px;height:14px;background:var(--amarelo);display:inline-block;transform:skew(-12deg)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px}
+article{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+article img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--linha)}
+article .c{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+article .meta{font-size:12px;color:var(--suave)}
+article .meta b{color:var(--vermelho);font-weight:700}
+article h3{margin:0;font:700 17px/1.3 Georgia,"Times New Roman",serif}
+article h3 a{text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+article p{margin:0;font-size:14px;color:var(--suave)}
+article .ler{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:var(--vermelho);text-decoration:none}
+.vazio{padding:40px 0;color:var(--suave)}
+.arquivo h2{font:800 20px/1.2 Georgia,serif;margin:28px 0 10px;text-transform:capitalize}
+.arquivo ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px}
+.arquivo li a{display:flex;justify-content:space-between;padding:10px 12px;background:var(--cartao);border:1px solid var(--linha);border-radius:8px;text-decoration:none}
+.arquivo li small{color:var(--suave)}
+.destaques{margin:18px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.rep{background:#111;color:#fff;border-radius:10px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--vermelho)}
+.rep small{font:800 11px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--amarelo)}
+.rep strong{font:700 19px/1.25 Georgia,"Times New Roman",serif}
+.rep span{font-size:14px;color:#cfcfcf}
+.rep:hover strong{text-decoration:underline}
+.lista-rep .rep{background:var(--cartao);color:var(--tinta);border:1px solid var(--linha);border-left:6px solid var(--vermelho)}
+.lista-rep .rep small{color:var(--vermelho)}
+.lista-rep .rep span{color:var(--suave)}
+.materia{max-width:720px;margin:auto}
+.materia .editoria{font:800 12px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--vermelho)}
+.materia h1{font:800 34px/1.15 Georgia,"Times New Roman",serif;margin:10px 0}
+.materia .fina{font-size:19px;line-height:1.45;color:var(--suave);margin:0 0 14px}
+.materia .assina{font-size:13px;color:var(--suave);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:8px 0;margin-bottom:22px}
+.materia .texto{font:18px/1.7 Georgia,"Times New Roman",serif}
+.materia .texto p,.materia .texto ul{margin:0 0 16px}
+.materia .texto li{margin:4px 0}
+.materia .texto h2{font:800 21px/1.3 system-ui,sans-serif;margin:30px 0 8px}
+.materia .texto blockquote{margin:20px 0;padding:4px 0 4px 18px;border-left:4px solid var(--amarelo);font-style:italic}
+.materia .texto a{color:var(--vermelho)}
+.materia .fontes{margin-top:34px;padding:14px 16px;background:var(--cartao);border:1px solid var(--linha);border-radius:10px;font-size:14px}
+.materia .fontes h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
+.materia .fontes li{margin:4px 0}
+.voltar{display:inline-block;margin-top:24px;font-size:14px;font-weight:700;color:var(--vermelho);text-decoration:none}
+@media (max-width:560px){.materia h1{font-size:26px}.materia .fina{font-size:17px}.materia .texto{font-size:17px}}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:13px}
+footer .in{max-width:1100px;margin:auto;padding:16px}
+@media (max-width:560px){article img{aspect-ratio:2/1}.dia h1{font-size:22px}.topo nav a{margin-left:10px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+<a class="marca" href="../index.html" style="color:#fff">Notícias em<b>Tribuna</b></a>
+<nav><a href="../index.html">Hoje</a><a href="../reportagens/index.html">Reportagens</a><a href="../arquivo.html">Dias anteriores</a><a href="https://www.noticiasemtribuna.com.br/" target="_top">Site</a></nav>
+</div></header>
+<main><div class="dia"><div><h1>Notícias de hoje</h1><p>Sábado, 12 de dezembro de 2026 · 2 notícias</p></div>
+<div class="nav-dias"><a href="../dia/2026-12-11.html">← 11/12/2026</a><a href="../arquivo.html">Todos os dias</a><span>seguinte →</span></div></div>
+
+<div class="filtros"><button data-cat="todas" aria-pressed="true">Todas<small>2</small></button><button data-cat="Brasil" aria-pressed="false">Brasil<small>1</small></button><button data-cat="Política" aria-pressed="false">Política<small>1</small></button></div>
+<section class="cat" data-cat="Brasil"><h2>Brasil</h2><div class="grade"><article><img src="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5bd4/live/68434490-f60e-11f1-ac2e-9fa8463112f4.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="c">
+<div class="meta"><b>BBC News Brasil</b> · 06:38</div>
+<h3><a href="https://www.bbc.com/portuguese/articles/cwdd15pl5np0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Quanto anos é preciso trabalhar para comprar uma casa no Brasil e em outros países? Compare na calculadora da BBC</a></h3>
+<p>O custo da moradia pesa cada vez mais no orçamento das famílias; veja o que explica a crise e compare, em calculadora interativa, quanto é preciso trabalhar para comprar uma casa.</p>
+<a class="ler" href="https://www.bbc.com/portuguese/articles/cwdd15pl5np0o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ler na fonte →</a>
+</div></article></div></section><section class="cat" data-cat="Política"><h2>Política</h2><div class="grade"><article><img src="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9ce6/live/24136b60-f613-11f1-9520-2f0ea40690d1.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div class="c">
+<div class="meta"><b>BBC News Brasil</b> · 07:11</div>
+<h3><a href="https://www.bbc.com/portuguese/articles/c94gn6z4gpk2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Explosão de grandes proporções em fábrica deixa mortos e feridos na Sérvia</a></h3>
+<p>Várias pessoas morreram e mais de 700 ficaram feridas após uma explosão em uma fábrica de explosivos perto de Belgrado, informa o ministro do Interior da Sérvia.</p>
+<a class="ler" href="https://www.bbc.com/portuguese/articles/c94gn6z4gpk2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Ler na fonte →</a>
+</div></article></div></section></main>
+<footer><div class="in">Resumos e títulos reproduzidos das fontes indicadas em cada notícia, com link para o texto original.
+Conteúdo da Agência Brasil sob licença Creative Commons Atribuição 4.0. Atualizado automaticamente várias vezes ao dia.</div></footer>
+<script>
+const botoes=[...document.querySelectorAll('.filtros button')];
+botoes.forEach(b=>b.addEventListener('click',()=>{
+  botoes.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const c=b.dataset.cat;
+  document.querySelectorAll('section.cat').forEach(s=>{s.hidden=c!=='todas'&&s.dataset.cat!==c});
+}));
+</script>
+</body>
+</html>
