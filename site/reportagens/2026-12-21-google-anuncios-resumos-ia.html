@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google passa a mostrar anúncios dentro das respostas de IA da busca no Brasil | Notícias em Tribuna</title>
+<meta name="description" content="Propagandas aparecem nos Resumos de IA e no Modo IA, marcadas como &quot;Patrocinado&quot;; empresa diz que pagamento não muda o conteúdo das respostas">
+<style>
+:root{color-scheme:light;--tinta:#141414;--suave:#5b5b5b;--linha:#e4e1da;--papel:#faf8f3;--cartao:#fff;--vermelho:#d71920;--amarelo:#f5c400}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.topo{background:#111;color:#fff;border-bottom:4px solid var(--vermelho)}
+.topo .in{max-width:1100px;margin:auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.marca{font:900 22px/1 "Arial Black",Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-decoration:none}
+.marca b{background:var(--vermelho);padding:2px 8px;margin-left:4px;transform:skew(-8deg);display:inline-block}
+.topo nav a{color:#ddd;text-decoration:none;margin-left:14px;font-size:14px}
+.topo nav a:hover{color:var(--amarelo)}
+main{max-width:1100px;margin:auto;padding:20px 16px 48px}
+.dia{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--tinta);padding-bottom:10px}
+.dia h1{margin:0;font:800 28px/1.15 Georgia,"Times New Roman",serif}
+.dia p{margin:4px 0 0;color:var(--suave);font-size:14px}
+.nav-dias{display:flex;gap:8px;font-size:14px}
+.nav-dias a,.nav-dias span{padding:6px 10px;border:1px solid var(--linha);border-radius:6px;text-decoration:none;background:var(--cartao)}
+.nav-dias span{opacity:.4}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 6px}
+.filtros button{font:600 13px/1 system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.filtros small{opacity:.7;margin-left:4px}
+section.cat{margin-top:26px}
+section.cat h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+section.cat h2::before{content:"";width:14px;height:14px;background:var(--amarelo);display:inline-block;transform:skew(-12deg)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px}
+article{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+article img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--linha)}
+article .c{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+article .meta{font-size:12px;color:var(--suave)}
+article .meta b{color:var(--vermelho);font-weight:700}
+article h3{margin:0;font:700 17px/1.3 Georgia,"Times New Roman",serif}
+article h3 a{text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+article p{margin:0;font-size:14px;color:var(--suave)}
+article .ler{margin-top:auto;padding-top:6px;font-size:13px;font-weight:700;color:var(--vermelho);text-decoration:none}
+.vazio{padding:40px 0;color:var(--suave)}
+.arquivo h2{font:800 20px/1.2 Georgia,serif;margin:28px 0 10px;text-transform:capitalize}
+.arquivo ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px}
+.arquivo li a{display:flex;justify-content:space-between;padding:10px 12px;background:var(--cartao);border:1px solid var(--linha);border-radius:8px;text-decoration:none}
+.arquivo li small{color:var(--suave)}
+.destaques{margin:18px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px}
+.rep{background:#111;color:#fff;border-radius:10px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--vermelho)}
+.rep small{font:800 11px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--amarelo)}
+.rep strong{font:700 19px/1.25 Georgia,"Times New Roman",serif}
+.rep span{font-size:14px;color:#cfcfcf}
+.rep:hover strong{text-decoration:underline}
+.lista-rep .rep{background:var(--cartao);color:var(--tinta);border:1px solid var(--linha);border-left:6px solid var(--vermelho)}
+.lista-rep .rep small{color:var(--vermelho)}
+.lista-rep .rep span{color:var(--suave)}
+.materia{max-width:720px;margin:auto}
+.materia .editoria{font:800 12px/1 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--vermelho)}
+.materia h1{font:800 34px/1.15 Georgia,"Times New Roman",serif;margin:10px 0}
+.materia .fina{font-size:19px;line-height:1.45;color:var(--suave);margin:0 0 14px}
+.materia .assina{font-size:13px;color:var(--suave);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:8px 0;margin-bottom:22px}
+.materia .texto{font:18px/1.7 Georgia,"Times New Roman",serif}
+.materia .texto p,.materia .texto ul{margin:0 0 16px}
+.materia .texto li{margin:4px 0}
+.materia .texto h2{font:800 21px/1.3 system-ui,sans-serif;margin:30px 0 8px}
+.materia .texto blockquote{margin:20px 0;padding:4px 0 4px 18px;border-left:4px solid var(--amarelo);font-style:italic}
+.materia .texto a{color:var(--vermelho)}
+.materia .fontes{margin-top:34px;padding:14px 16px;background:var(--cartao);border:1px solid var(--linha);border-radius:10px;font-size:14px}
+.materia .fontes h2{font:800 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
+.materia .fontes li{margin:4px 0}
+.voltar{display:inline-block;margin-top:24px;font-size:14px;font-weight:700;color:var(--vermelho);text-decoration:none}
+@media (max-width:560px){.materia h1{font-size:26px}.materia .fina{font-size:17px}.materia .texto{font-size:17px}}
+footer{border-top:1px solid var(--linha);color:var(--suave);font-size:13px}
+footer .in{max-width:1100px;margin:auto;padding:16px}
+@media (max-width:560px){article img{aspect-ratio:2/1}.dia h1{font-size:22px}.topo nav a{margin-left:10px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="in">
+<a class="marca" href="../index.html" style="color:#fff">Notícias em<b>Tribuna</b></a>
+<nav><a href="../index.html">Hoje</a><a href="../reportagens/index.html">Reportagens</a><a href="../arquivo.html">Dias anteriores</a><a href="https://www.noticiasemtribuna.com.br/" target="_top">Site</a></nav>
+</div></header>
+<main><div class="materia">
+<div class="editoria">Tecnologia</div>
+<h1>Google passa a mostrar anúncios dentro das respostas de IA da busca no Brasil</h1>
+<p class="fina">Propagandas aparecem nos Resumos de IA e no Modo IA, marcadas como &quot;Patrocinado&quot;; empresa diz que pagamento não muda o conteúdo das respostas</p>
+<div class="assina">Redação Notícias em Tribuna · Segunda-feira, 21 de dezembro de 2026</div>
+<div class="texto"><p>Quem faz uma pesquisa no Google pelo Brasil pode começar a encontrar propaganda no meio das respostas escritas por inteligência artificial. A empresa confirmou na quarta-feira (16) que passou a exibir anúncios dentro dos Resumos de IA, os textos que aparecem no alto da página de resultados, e do Modo IA, a versão da busca que funciona como uma conversa. O México recebeu a mesma mudança.</p>
+<p>O anúncio foi feito pelo vice-presidente global de publicidade do Google, Dan Taylor, em uma publicação na rede social X.</p>
+<blockquote><p>&quot;Hoje: estamos levando anúncios no Modo IA e nos Resumos de IA para usuários no Brasil e no México! Em novembro, contamos que estávamos levando a monetização da nossa busca com IA para o mundo todo. Este é o próximo passo.&quot; (Dan Taylor, vice-presidente global de publicidade do Google, no X; tradução livre)</p></blockquote>
+<h2>Como os anúncios aparecem</h2>
+<p>Segundo o Google, a propaganda é escolhida a partir da pergunta feita e do conteúdo da própria resposta. O exemplo usado pela empresa em sua página de ajuda é o de alguém que pergunta como resolver o problema de água verde na piscina: a resposta pode vir acompanhada de anúncios de aspiradores de piscina ou de produtos contra algas.</p>
+<p>Os formatos previstos são anúncios de texto e de produtos do Google Shopping, com foto, preço e link para a loja. A empresa também testa anúncios de lojas locais e de veículos, de acordo com os sites Mundo Conectado e PPC Land.</p>
+<p>Os anúncios levam a marca &quot;Patrocinado&quot; e ficam separados visualmente do texto gerado pela IA. No Modo IA, aparecem ao final da resposta. Nos Resumos de IA, podem surgir depois que a pessoa abre o texto completo e chega ao fim dele. Os anúncios tradicionais, acima e abaixo dos resultados, continuam existindo.</p>
+<p>Há ainda uma novidade: pequenos textos escritos pelo Gemini, a IA do Google, que explicam por que aquele anúncio tem a ver com a pesquisa. Segundo a documentação da empresa citada pelo Mundo Conectado, o anunciante não pode editar, aprovar nem desligar essas explicações.</p>
+<h2>O que o Google promete</h2>
+<p>A principal garantia dada pela empresa é que o dinheiro dos anunciantes não interfere no conteúdo da resposta. &quot;A publicidade paga não influencia as respostas orgânicas&quot;, diz o Google, segundo o Mundo Conectado. O Google também afirma não ter planos de colocar anúncios no aplicativo Gemini, o seu assistente de conversa.</p>
+<p>A empresa não informou quantos brasileiros já veem esses anúncios nem quantas pessoas usam o Modo IA ou os Resumos de IA no país. Também não disse se haverá regras específicas para temas sensíveis, como saúde e finanças.</p>
+<h2>Um lançamento em etapas</h2>
+<p>Nos Estados Unidos, os anúncios dentro dos Resumos de IA existem desde outubro de 2024 nos celulares, e chegaram aos computadores e ao Modo IA em 2025. Desde o fim de 2025, a novidade chegou a outros mercados, como Canadá, Austrália e Índia, segundo o PPC Land.</p>
+<p>No Brasil, a chegada foi gradual. Segundo o PPC Land, que cita reportagem do Canaltech, o Google Brasil já havia apresentado o recurso em um evento em São Paulo no fim de novembro, quando os anúncios alcançavam apenas &quot;uma pequena parcela&quot; dos usuários.</p>
+<p>O movimento acontece quatro meses depois de a OpenAI começar a mostrar anúncios no ChatGPT para usuários brasileiros, como lembrou o Tecnoblog.</p>
+<h2>O que muda para quem anuncia</h2>
+<p>Para as empresas, a mudança é quase automática. De acordo com a ajuda do Google Ads, não é preciso criar campanha nova nem reservar verba separada: campanhas de Pesquisa, Shopping e Performance Max já existentes podem passar a aparecer nas respostas de IA, com o mesmo leilão e o mesmo custo por clique da busca comum.</p>
+<p>Por outro lado, o anunciante não consegue escolher ficar de fora apenas desses espaços. Os resultados aparecem misturados aos relatórios normais da conta, sem separar o que veio das respostas de IA.</p>
+<h2>Por que isso importa</h2>
+<p>Os Resumos de IA mudaram o jeito de pesquisar: muita gente lê a resposta pronta no topo da página e não clica em nenhum site. Para o Google, colocar anúncios nesse espaço é uma forma de manter a receita de publicidade, sua principal fonte de dinheiro, enquanto a busca tradicional perde espaço para os assistentes de IA.</p>
+<p>Para quem pesquisa, a dica é prestar atenção à etiqueta &quot;Patrocinado&quot;. Ela é o sinal de que aquele produto ou loja pagou para estar ali, e não foi escolhido pela IA como a melhor resposta.</p></div>
+<div class="fontes"><h2>Fontes</h2><ul><li><a href="https://x.com/edantaylor/status/2133203151612264795" target="_blank" rel="noopener">Dan Taylor (Google), publicação no X em 16/12/2026</a></li><li><a href="https://support.google.com/google-ads/answer/18826097" target="_blank" rel="noopener">Ajuda do Google Ads: &quot;About ads in AI-powered experiences in Google Search&quot;</a></li><li><a href="https://tecnoblog.net/noticias/google-comeca-a-exibir-anuncios-nos-resumos-de-ia-no-brasil/" target="_blank" rel="noopener">Tecnoblog: &quot;Google começa a exibir anúncios nos resumos de IA no Brasil&quot;</a></li><li><a href="https://www.mundoconectado.com.br/google/google-comeca-a-inserir-anuncios-dentro-dos-proprios-resumos-de-ia-no-brasil/" target="_blank" rel="noopener">Mundo Conectado: &quot;Google começa a inserir anúncios dentro dos próprios resumos de IA no Brasil&quot;</a></li><li><a href="https://ppc.land/google-puts-ads-inside-its-ai-search-answers-in-brazil-and-mexico/" target="_blank" rel="noopener">PPC Land: &quot;Google puts ads inside its AI search answers in Brazil and Mexico&quot;</a></li></ul></div>
+<a class="voltar" href="index.html">← Todas as reportagens</a>
+</div></main>
+<footer><div class="in">Resumos e títulos reproduzidos das fontes indicadas em cada notícia, com link para o texto original.
+Conteúdo da Agência Brasil sob licença Creative Commons Atribuição 4.0. Atualizado automaticamente várias vezes ao dia.</div></footer>
+<script>
+const botoes=[...document.querySelectorAll('.filtros button')];
+botoes.forEach(b=>b.addEventListener('click',()=>{
+  botoes.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const c=b.dataset.cat;
+  document.querySelectorAll('section.cat').forEach(s=>{s.hidden=c!=='todas'&&s.dataset.cat!==c});
+}));
+</script>
+</body>
+</html>
