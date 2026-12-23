@@ -1,5 +1,59 @@
 [
  {
+  "titulo": "Lula anuncia Rui Costa no Ministério de Minas e Energia",
+  "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-anuncia-rui-costa-no-ministerio-de-minas-e-energia",
+  "resumo": "O senador eleito Rui Costa será o próximo ministro de Minas e Energia (MME) do governo federal, a partir de janeiro de 2027. O anúncio foi oficializado nesta quarta-feira (23), após reunião do presidente Luiz Inácio Lula da Silva com Costa e o atual ministro…",
+  "fonte": "Agência Brasil",
+  "categoria": "Política",
+  "publicado": "2026-12-23T15:36-03:00",
+  "imagem": "https://imagens.ebc.com.br/XJ-_EMkgKw-hYYiLeoVo2Xlpiio=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/12/23/ec964c4c-aa31-4476-b8ae-bbb7c059dfbd.jpeg?itok=IWOOompc"
+ },
+ {
+  "titulo": "PF indicia Paulo Guedes por suspeita de fraude com criptomoedas",
+  "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/pf-indicia-paulo-guedes-por-suspeita-de-fraude-com-criptomoedas",
+  "resumo": "A Polícia Federal (PF) indiciou nesta quarta-feira (23) o ex-ministro da Economia Paulo Guedes por oferta irregular de valores mobiliários. O economista é alvo da Operação Iznop, que investiga uma organização criminosa suspeita de cometer crimes contra o…",
+  "fonte": "Agência Brasil",
+  "categoria": "Política",
+  "publicado": "2026-12-23T15:34-03:00",
+  "imagem": "https://imagens.ebc.com.br/0RQKyysF0NPf8mTBtsitb7GOAfM=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/economia_fcpzzb_abr_202211221080.jpg?itok=WKDSB9qp"
+ },
+ {
+  "titulo": "Trabuco anuncia equipe econômica do Ministério da Fazenda",
+  "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/trabuco-anuncia-equipe-economica-do-ministerio-da-fazenda",
+  "resumo": "O futuro ministro da Fazenda, Luiz Carlos Trabuco, anunciou nesta quarta-feira (23) os nomes que vão integrar a equipe econômica do quarto mandato do presidente Luiz Inácio Lula da Silva. A composição reúne profissionais com experiência no setor público, no…",
+  "fonte": "Agência Brasil",
+  "categoria": "Economia",
+  "publicado": "2026-12-23T15:22-03:00",
+  "imagem": "https://imagens.ebc.com.br/kYEDeQTsKiXWzt7Cp77Xtia4J6I=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2026/11/26/55658423199-64cb95626f-k.jpg?itok=dru95R4x"
+ },
+ {
+  "titulo": "Como é o Natal no Japão, onde a noite de 24 de dezembro parece o Dia dos Namorados",
+  "link": "https://www.bbc.com/portuguese/articles/cr3wwpnxzn1vo?at_medium=RSS&at_campaign=rss",
+  "resumo": "No Japão, cerca de 1% da população é cristã. Por isso, mesmo com as árvores iluminadas rodeadas de presentes, as tradições natalinas do país asiático são muito diferentes.",
+  "fonte": "BBC News Brasil",
+  "categoria": "Brasil",
+  "publicado": "2026-12-23T15:11-03:00",
+  "imagem": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b5a2/live/83b3f570-f40c-11f1-abaf-753369063a0b.jpg"
+ },
+ {
+  "titulo": "Suspeito de planejar ataques em Brasília é preso com fuzil e explosivo",
+  "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/suspeito-de-planejar-ataques-em-brasilia-e-preso-com-fuzil-e-explosivo",
+  "resumo": "Um integrante do grupo investigado por planejar ataques violentos contra autoridades e prédios públicos em Brasília (DF) foi detido em flagrante, em Diadema, na Grande São Paulo, nesta quarta-feira (23). Segundo a Polícia Civil do Distrito Federal (PCDF), com…",
+  "fonte": "Agência Brasil",
+  "categoria": "Brasil",
+  "publicado": "2026-12-23T15:10-03:00",
+  "imagem": "https://imagens.ebc.com.br/Z7xnxmA9Ec0AMZgOz9218nGp6V8=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/6352466822df3a5c167f990ae29b2c47_xl.jpg?itok=40NcJXHd"
+ },
+ {
+  "titulo": "O estudante que matou uma menina, foi absolvido por insanidade e está sendo processado pela mãe dela na Malásia",
+  "link": "https://www.bbc.com/portuguese/articles/ckpqrr5xxnleo?at_medium=RSS&at_campaign=rss",
+  "resumo": "Aapple Wong está processando o menino, seus pais, autoridades escolares e o governo da Malásia, após o julgamento que inocentou o menino de 14 anos que matou sua filha, por insanidade mental.",
+  "fonte": "BBC News Brasil",
+  "categoria": "Política",
+  "publicado": "2026-12-23T14:57-03:00",
+  "imagem": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/1c97/live/68af13e0-fa2e-11f1-857b-116d6e26972c.png"
+ },
+ {
   "titulo": "Funai vai usar tecnologia para comprovar presença ancestral indígena",
   "link": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/funai-vai-usar-tecnologia-para-comprovar-presenca-ancestral-indigena",
   "resumo": "Um acordo de cooperação técnica entre a Fundação Nacional dos Povos Indígenas (Funai) e o Museu da Amazônia (Musa), firmado nesta quarta-feira (23), vai reforçar o processo de demarcação e proteção de terras indígenas com o uso de uma tecnologia que vai…",
